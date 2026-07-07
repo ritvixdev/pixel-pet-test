@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PixelCat modal fixture</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 40px; }
+  .shelf { background: #eee; padding: 12px; margin: 20px 0; border-radius: 8px; }
+  #modal {
+    display: none; position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 70%; max-width: 480px; background: #fff; border: 2px solid #333; border-radius: 12px;
+    padding: 24px; z-index: 1000; box-shadow: 0 8px 32px rgba(0,0,0,.3);
+  }
+  #modal[open] { display: block; }
+  #backdrop {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 999;
+  }
+  #backdrop.show { display: block; }
+  .links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 200px; }
+  .links a { padding: 10px 16px; background: #4a9eff; color: #fff; text-decoration: none; border-radius: 6px; }
+</style>
+</head>
+<body>
+<h1>Modal fixture</h1>
+<p class="shelf">Platform text for the cat to stand on before the modal opens.</p>
+<button id="openBtn">Open modal</button>
+<div id="backdrop"></div>
+<div id="modal" role="dialog" aria-modal="true">
+  <h2>Important dialog</h2>
+  <p>Modal content the cat should perch on top of, not block.</p>
+  <button id="okBtn">OK</button>
+  <button id="cancelBtn">Cancel</button>
+</div>
+<div class="links" id="linkGrid"></div>
+<script>
+  var links = document.getElementById("linkGrid");
+  for (var i = 0; i < 12; i++) {
+    var a = document.createElement("a");
+    a.href = "#link" + i;
+    a.textContent = "Link " + (i + 1);
+    links.appendChild(a);
+  }
+  document.getElementById("openBtn").onclick = function () {
+    document.getElementById("modal").style.display = "block";
+    document.getElementById("backdrop").className = "show";
+  };
+  window.openModal = function () {
+    document.getElementById("modal").style.display = "block";
+    document.getElementById("backdrop").className = "show";
+  };
+  window.closeModal = function () {
+    document.getElementById("modal").style.display = "none";
+    document.getElementById("backdrop").className = "";
+  };
+</script>
+<script src="../pixel-cat.js"></script>
+<script>
+  window.bootCat = function (opts) {
+    if (window.__cat) window.__cat.destroy();
+    window.__cat = new PixelCat(Object.assign({ seed: 88, debug: true, followMouse: false, wander: false }, opts || {}));
+    window.__cat.start();
+    var shelf = document.querySelector(".shelf");
+    var r = shelf.getBoundingClientRect();
+    window.__cat.moveTo(r.left + 80 + window.scrollX, r.top + window.scrollY);
+    setTimeout(function () {
+      window.__cat.state = "idle";
+      window.__cat.support = { x1: r.left + window.scrollX, x2: r.right + window.scrollX, y: r.top + window.scrollY, kind: "element" };
+      window.__cat.y = r.top + window.scrollY;
+    }, 400);
+    return window.__cat;
+  };
+</script>
+</body>
+</html>

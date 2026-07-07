@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PixelCat cross-tab fixture</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 40px; }
+  p { line-height: 2; }
+</style>
+</head>
+<body>
+<p>Cross-tab leader election — only one focused tab should host the cat.</p>
+<script src="../pixel-cat.js"></script>
+<script>
+  window.bootCat = function (opts) {
+    if (window.__pixelCatInstance) {
+      window.__pixelCatInstance.destroy();
+      window.__pixelCatInstance = null;
+    }
+    var cat = new PixelCat(Object.assign({
+      seed: 12,
+      debug: true,
+      crossTab: true,
+      persistence: false,
+      followMouse: false,
+      wander: false
+    }, opts || {}));
+    cat.start();
+    window.__pixelCatInstance = cat;
+    window.__cat = cat;
+    return cat;
+  };
+</script>
+</body>
+</html>

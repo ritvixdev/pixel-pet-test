@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PixelCat test — caret accuracy</title>
+<style>
+  body { font-family: Georgia, serif; max-width: 640px; margin: 40px auto; padding-bottom: 300px; line-height: 1.6; }
+  label { display: block; margin: 20px 0 6px; font-family: system-ui, sans-serif; }
+  input, textarea { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; }
+  .mono { font-family: "Courier New", monospace; font-size: 14px; }
+  .prop { font-family: Georgia, serif; font-size: 16px; }
+</style>
+</head>
+<body>
+<h1>Caret tracking test</h1>
+<p>Type in each field — the cat should sit near the real caret (~6px). Password field: she goes to the left edge only.</p>
+<label>Proportional (Georgia)</label>
+<input class="prop" type="text" placeholder="Type here…" value="Hello world">
+<label>Monospace</label>
+<input class="mono" type="text" value="0123456789abcdef">
+<label>Password (left edge only)</label>
+<input type="password" value="secret">
+<label>Textarea</label>
+<textarea class="prop">Multi-line caret test line one.</textarea>
+<script src="../pixel-cat.js"></script>
+<script>
+  var cat = new PixelCat({ scale: 1.4 });
+  cat.start();
+  window.cat = cat;
+</script>
+</body>
+</html>

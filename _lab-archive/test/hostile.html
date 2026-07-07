@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PixelCat hostile CSS fixture</title>
+<style>
+  /* Hostile resets — cat must survive via shadow DOM */
+  div { display: none !important; }
+  * { visibility: hidden !important; }
+  body { background: #000; }
+</style>
+</head>
+<body>
+<p>This text is hidden by hostile CSS. The cat should still appear.</p>
+<script src="../pixel-cat.js"></script>
+<script>
+  window.bootCat = function (opts) {
+    if (window.__cat) window.__cat.destroy();
+    window.__cat = new PixelCat(opts || { seed: 1, debug: true });
+    window.__cat.start();
+    return window.__cat;
+  };
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PixelCat colony fixture</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 40px; min-height: 100vh; }
+  p { line-height: 2; max-width: 700px; }
+</style>
+</head>
+<body>
+<p>Multi-cat colony — friends wander the same platform world.</p>
+<p>Second paragraph for text platforms.</p>
+<script src="../pixel-cat.js"></script>
+<script>
+  window.bootCat = function (opts) {
+    if (window.__cat) window.__cat.destroy();
+    window.__cat = new PixelCat(Object.assign({
+      seed: 33,
+      debug: true,
+      colonySize: 2,
+      crossTab: false,
+      followMouse: false,
+      wander: true
+    }, opts || {}));
+    window.__cat.start();
+    return window.__cat;
+  };
+</script>
+</body>
+</html>

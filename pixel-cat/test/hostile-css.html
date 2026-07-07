@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PixelCat test — hostile CSS</title>
+<style>
+  body { transform: scale(1); font-family: Georgia, serif; padding: 40px 24px 400px; }
+  div { display: block !important; }
+  [data-pixelcat] { display: none !important; }
+</style>
+</head>
+<body>
+<h1>Hostile CSS test</h1>
+<p>This page tries to hide pixel-cat elements with <code>display: none !important</code>. The cat should still render and move.</p>
+<p>Click where she stands to pet — hearts should appear.</p>
+<script src="../pixel-cat.js"></script>
+<script>
+  var cat = new PixelCat({ scale: 1.4 });
+  cat.start();
+  window.cat = cat;
+</script>
+</body>
+</html>

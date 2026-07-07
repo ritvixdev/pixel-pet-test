@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PixelCat test — slow image layout shift</title>
+<style>
+  body { font-family: Georgia, serif; max-width: 640px; margin: 40px auto; padding-bottom: 400px; line-height: 1.7; }
+  img { max-width: 100%; height: auto; display: block; margin: 16px 0; background: #eee; min-height: 120px; }
+</style>
+</head>
+<body>
+<h1>Slow image rescan test</h1>
+<p>Text above the image. Platforms should update when the image loads (without waiting 3s).</p>
+<img id="slow" alt="slow load" width="400" height="200">
+<p id="below">Text below the image — shifts down when the image appears. Cat should use updated platforms.</p>
+<script>
+  setTimeout(function () {
+    document.getElementById("slow").src =
+      "data:image/svg+xml," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200"><rect fill="#8cf" width="400" height="200"/><text x="20" y="100" font-size="24">Loaded</text></svg>'
+      );
+  }, 1200);
+</script>
+<script src="../pixel-cat.js"></script>
+<script>
+  var cat = new PixelCat({ scale: 1.4 });
+  cat.start();
+  window.cat = cat;
+</script>
+</body>
+</html>

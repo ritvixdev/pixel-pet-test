@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PixelCat care loop fixture</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 40px; }
+  p { line-height: 2; max-width: 600px; }
+</style>
+</head>
+<body>
+<p>Care loop test — petting and sleep behaviors.</p>
+<script src="../pixel-cat.js"></script>
+<script>
+  window.bootCat = function (opts) {
+    if (window.__cat) window.__cat.destroy();
+    window.__cat = new PixelCat(Object.assign({
+      seed: 91,
+      debug: true,
+      careLoop: true,
+      crossTab: false,
+      followMouse: false,
+      wander: false
+    }, opts || {}));
+    window.__cat.start();
+    return window.__cat;
+  };
+</script>
+</body>
+</html>

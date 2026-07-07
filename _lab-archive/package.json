@@ -1,0 +1,14 @@
+{
+  "name": "pixel-cat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portable pixel cat pet engine",
+  "scripts": {
+    "test": "playwright test",
+    "test:e2e": "playwright test",
+    "embed-skin": "node scripts/embed-skin.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}

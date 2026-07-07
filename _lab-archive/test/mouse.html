@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PixelCat mouse/pounce fixture</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; }
+  .shelf {
+    position: absolute; left: 80px; top: 200px; width: 600px; height: 24px;
+    background: #ddd; border-radius: 4px;
+  }
+  .shelf p { margin: 0; padding: 4px 12px; visibility: hidden; }
+  #cursor { position: fixed; width: 12px; height: 12px; background: red; border-radius: 50%; pointer-events: none; z-index: 1; }
+</style>
+</head>
+<body>
+<div class="shelf"><p>Platform shelf for pounce tests — wide enough to stalk and leap from.</p></div>
+<div id="cursor"></div>
+<script src="../pixel-cat.js"></script>
+<script>
+  window.bootCat = function (opts) {
+    if (window.__cat) window.__cat.destroy();
+    window.__cat = new PixelCat(Object.assign({
+      seed: 77, debug: true, followMouse: true, wander: false, pounceEnabled: true
+    }, opts || {}));
+    window.__cat.start();
+    var shelf = document.querySelector(".shelf");
+    var r = shelf.getBoundingClientRect();
+    window.__cat.moveTo(r.left + 100 + window.scrollX, r.top + window.scrollY);
+    return window.__cat;
+  };
+  window.setCursor = function (pageX, pageY) {
+    var c = document.getElementById("cursor");
+    c.style.left = (pageX - window.scrollX - 6) + "px";
+    c.style.top = (pageY - window.scrollY - 6) + "px";
+    window.dispatchEvent(new MouseEvent("mousemove", { bubbles: true, clientX: pageX - window.scrollX, clientY: pageY - window.scrollY, pageX: pageX, pageY: pageY }));
+  };
+  window.runPounceTrial = function (targetX, targetY) {
+    return new Promise(function (resolve) {
+      bootCat({ seed: 77, debug: true, followMouse: true, wander: false });
+      setTimeout(function () {
+        var shelf = document.querySelector(".shelf");
+        var r = shelf.getBoundingClientRect();
+        var startX = targetX - 60;
+        var shelfY = r.top + window.scrollY;
+        window.__cat.moveTo(startX, shelfY);
+        window.__cat.state = "idle";
+        window.__cat.support = {
+          x1: r.left + window.scrollX,
+          x2: r.right + window.scrollX,
+          y: shelfY,
+          kind: "element"
+        };
+        window.__cat.y = shelfY;
+        window.__cat._mouseHistory = [];
+        window.__cat._mouseVel = { vx: 0, vy: 0 };
+        setCursor(targetX, targetY);
+        window.__cat.goal = { x: targetX, y: targetY, kind: "mouse" };
+        window.__cat._setMousePhase("chase");
+        setTimeout(function () {
+          resolve({
+            catX: window.__cat.x,
+            catY: window.__cat.y,
+            targetX: targetX,
+            targetY: targetY,
+            phase: window.__cat.mousePhase
+          });
+        }, 2800);
+      }, 600);
+    });
+  };
+</script>
+</body>
+</html>

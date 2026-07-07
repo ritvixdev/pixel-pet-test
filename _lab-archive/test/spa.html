@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PixelCat SPA fixture</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 40px; }
+  nav a { margin-right: 16px; }
+  .view { padding: 24px; background: #f0f0f0; border-radius: 8px; min-height: 200px; margin-top: 16px; }
+</style>
+</head>
+<body>
+<h1>SPA hash router</h1>
+<nav>
+  <a href="#/home">Home</a>
+  <a href="#/about">About</a>
+  <a href="#/contact">Contact</a>
+</nav>
+<div id="view" class="view"><p>Home view — line one for platforms.</p><p>Home view line two.</p></div>
+<script>
+  var views = {
+    "/home": "<p>Home view — line one for platforms.</p><p>Home view line two.</p>",
+    "/about": "<p>About view with different text lines.</p><p>More about content here.</p>",
+    "/contact": "<p>Contact view — email us anytime.</p><p>Phone: 555-0100</p>"
+  };
+  function render() {
+    var hash = location.hash.slice(1) || "/home";
+    document.getElementById("view").innerHTML = views[hash] || views["/home"];
+  }
+  window.addEventListener("hashchange", render);
+  render();
+  window.swapRoutes = function (n) {
+    var routes = ["/home", "/about", "/contact"];
+    for (var i = 0; i < n; i++) {
+      location.hash = "#" + routes[i % 3];
+      render();
+    }
+  };
+</script>
+<script src="../pixel-cat.js"></script>
+<script>
+  window.bootCat = function (opts) {
+    if (window.__cat) window.__cat.destroy();
+    window.__cat = new PixelCat(Object.assign({ seed: 22, debug: true, followMouse: false }, opts || {}));
+    window.__cat.start();
+    return window.__cat;
+  };
+</script>
+</body>
+</html>

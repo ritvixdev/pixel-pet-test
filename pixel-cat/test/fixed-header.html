@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PixelCat test — fixed header</title>
+<style>
+  body { font-family: Georgia, serif; margin: 0; padding: 120px 24px 400px; line-height: 1.7; }
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: #222; color: #fff; padding: 16px 24px;
+    font-family: system-ui, sans-serif;
+  }
+  .hidden { visibility: hidden; }
+</style>
+</head>
+<body>
+<header id="hdr">Fixed header — cat must NOT stand here after scroll</header>
+<p>Body text line one. The cat should walk and stand only on this scrolling content.</p>
+<p>Body text line two. Use the console: <code>cat.moveTo(window.scrollX + innerWidth/2, 80)</code> then scroll — she should fall through the header area.</p>
+<p class="hidden" id="ghost">Invisible paragraph that must not become a platform.</p>
+<p>More visible text for the cat to land on after falling.</p>
+<script src="../pixel-cat.js"></script>
+<script>
+  var cat = new PixelCat({ scale: 1.4 });
+  cat.start();
+  window.cat = cat;
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PixelCat scroll fixture</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; }
+  .section { min-height: 100vh; padding: 40px; box-sizing: border-box; }
+  .s1 { background: #fafafa; }
+  .s2 { background: #eee; }
+  .s3 { background: #e0e0e0; }
+  p { max-width: 600px; line-height: 1.8; }
+</style>
+</head>
+<body>
+<div class="section s1"><p>Section one — cat starts here on this text line platform.</p></div>
+<div class="section s2"><p>Section two — scroll target for slow scroll tests.</p><p>More text for platform detection.</p></div>
+<div class="section s3"><p>Section three — fast scroll tumble test area.</p></div>
+<script src="../pixel-cat.js"></script>
+<script>
+  window.bootCat = function (opts) {
+    if (window.__cat) window.__cat.destroy();
+    window.__cat = new PixelCat(Object.assign({ seed: 5, debug: true, followMouse: false, wander: false, scrollFeel: true }, opts || {}));
+    window.__cat.start();
+    window.__cat.moveTo(120, 120);
+    return window.__cat;
+  };
+  window.slowScroll = function () {
+    return new Promise(function (resolve) {
+      var y = 0;
+      var prev = window.__cat ? window.__cat.y : 0;
+      var maxJump = 0;
+      var iv = setInterval(function () {
+        y += 8;
+        window.scrollTo(0, y);
+        if (window.__cat) maxJump = Math.max(maxJump, Math.abs(window.__cat.y - prev));
+        prev = window.__cat ? window.__cat.y : prev;
+        if (y >= 400) { clearInterval(iv); resolve({ maxJump: maxJump }); }
+      }, 50);
+    });
+  };
+  window.fastScroll = function () {
+    window.scrollTo(0, 800);
+    return new Promise(function (r) { setTimeout(r, 300); });
+  };
+</script>
+</body>
+</html>

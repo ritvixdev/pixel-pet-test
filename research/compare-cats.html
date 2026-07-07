@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pixel Cat Comparison — Side by Side</title>
+<style>
+  :root { --bg:#1e1e2e; --panel:#27273a; --border:#3b3b52; --text:#cdd6f4; --dim:#a6adc8; --accent:#89b4fa; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 24px; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; }
+  .sub { color: var(--dim); margin: 0 0 20px; font-size: .95rem; }
+  h2 { font-size: 1.1rem; margin: 32px 0 12px; color: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .panel h3 { margin: 0; padding: 10px 14px 2px; font-size: 1rem; }
+  .panel .meta { padding: 0 14px 8px; color: var(--dim); font-size: .8rem; }
+  .arena { position: relative; height: 170px; background:
+    linear-gradient(transparent 95%, rgba(255,255,255,.04) 95%),
+    linear-gradient(90deg, transparent 95%, rgba(255,255,255,.04) 95%);
+    background-size: 20px 20px; border-top: 1px solid var(--border); cursor: crosshair; }
+  .neko { width: 32px; height: 32px; position: absolute; image-rendering: pixelated; pointer-events: none; transform: scale(1.5); transform-origin: center; }
+  .state { position: absolute; right: 8px; bottom: 6px; font-size: .7rem; color: var(--dim); font-family: monospace; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+  .card h3 { margin: 0 0 6px; font-size: 1rem; }
+  .card p { margin: 4px 0; color: var(--dim); font-size: .85rem; line-height: 1.45; }
+  .card a { color: var(--accent); }
+  .tag { display: inline-block; font-size: .7rem; padding: 2px 8px; border-radius: 99px; background: #313149; color: var(--accent); margin-right: 4px; }
+  .hint { color: var(--dim); font-size: .85rem; margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<h1>🐱 Pixel Cat Comparison</h1>
+<p class="sub">All cats below run the <b>same oneko.js engine</b> (the one I recommend for your extension) with different sprite skins — so you can compare <b>looks</b> directly. Move your mouse inside any box and the cat chases it; leave it alone and it wanders, sleeps, and scratches on its own (the auto-wander mode is what your browser cat would mostly do).</p>
+
+<h2>Live cats — same engine, different skins</h2>
+<div class="grid" id="arenas"></div>
+<p class="hint">Skins load from GitHub (internet required). Sprite credit: oneko ecosystem, compiled in <a href="https://github.com/kyrie25/spicetify-oneko">spicetify-oneko</a>. Cats shown at 1.5x; in the extension you can pick any size.</p>
+
+<h2>Other projects (different engines — visit to judge)</h2>
+<div class="cards">
+  <div class="card">
+    <h3>Nova Browser Pet</h3>
+    <span class="tag">Chrome extension</span><span class="tag">runs on page bottom</span>
+    <p>Cyan pixel critter that runs/idles/turns along the bottom edge of every page. Same action at the same moment in every tab (seeded clock) — feels like one continuous pet. Not a cat by default, but the architecture is the best reference for your extension.</p>
+    <p><a href="https://github.com/ihummingbird/nova-browser-pet">github.com/ihummingbird/nova-browser-pet</a></p>
+  </div>
+  <div class="card">
+    <h3>vscode-pets (cat)</h3>
+    <span class="tag">VS Code</span><span class="tag">richest mechanics</span>
+    <p>Cats walk, run, swipe, lie down, chase balls, and befriend other pets. Lives in VS Code, not the browser — but its state machine is the best model for interactions. See animated previews of every pet on the docs page.</p>
+    <p><a href="https://tonybaloney.github.io/vscode-pets/pets/">Pet gallery</a> · <a href="https://github.com/tonybaloney/vscode-pets">GitHub</a></p>
+  </div>
+  <div class="card">
+    <h3>Pet the cat (oneko fork)</h3>
+    <span class="tag">oneko fork</span><span class="tag">petting!</span>
+    <p>Same classic cat as above, plus you can click to pet it — hearts appear. Easy feature to merge into your extension since it's the same engine.</p>
+    <p><a href="https://github.com/tylxr59/oneko.js">github.com/tylxr59/oneko.js</a></p>
+  </div>
+  <div class="card">
+    <h3>lots-o-nekos</h3>
+    <span class="tag">oneko library</span><span class="tag">multiple cats</span>
+    <p>oneko rebuilt as a JS library: spawn many cats at once, configure speed/size/behavior. Good if you want a "cat + kittens" mode later.</p>
+    <p><a href="https://github.com/raynecloudy/lots-o-nekos">github.com/raynecloudy/lots-o-nekos</a></p>
+  </div>
+  <div class="card">
+    <h3>browser-pet</h3>
+    <span class="tag">Chrome extension</span><span class="tag">reacts to browsing</span>
+    <p>A cat that reacts to what you're browsing. Small codebase, easy to read for ideas about reacting to page content.</p>
+    <p><a href="https://github.com/bouhlel-dev/browser-pet">github.com/bouhlel-dev/browser-pet</a></p>
+  </div>
+  <div class="card">
+    <h3>Purrductivity</h3>
+    <span class="tag">Chrome extension</span><span class="tag">care mechanics</span>
+    <p>Pet + productivity: feed and care for the cat as a reward loop. Reference for hunger/happiness mechanics if you want tamagotchi vibes.</p>
+    <p><a href="https://github.com/AllardQuek/Purrductivity">github.com/AllardQuek/Purrductivity</a></p>
+  </div>
+</div>
+
+<script>
+const SKIN_BASE = "https://raw.githubusercontent.com/kyrie25/spicetify-oneko/main/assets/oneko/oneko-";
+const CLASSIC = "https://raw.githubusercontent.com/adryd325/oneko.js/main/oneko.gif";
+
+const CATS = [
+  { name: "Classic (oneko)", meta: "The original 1988 neko look — white cat", url: CLASSIC },
+  { name: "Kuroneko", meta: "Classic inverted — black cat", url: CLASSIC, filter: "invert(100%)" },
+  { name: "Tora", meta: "Tiger-striped tabby", url: SKIN_BASE + "tora.gif" },
+  { name: "Maia", meta: "Calico-ish community skin", url: SKIN_BASE + "maia.gif" },
+  { name: "Vaporwave", meta: "Pink/teal aesthetic cat", url: SKIN_BASE + "vaporwave.gif" },
+  { name: "Dog (bonus)", meta: "Same engine works for any pet", url: SKIN_BASE + "dog.gif" },
+];
+
+const SPRITES = {
+  idle: [[-3,-3]], alert: [[-7,-3]],
+  scratchSelf: [[-5,0],[-6,0],[-7,0]],
+  scratchWallN: [[0,0],[0,-1]], scratchWallS: [[-7,-1],[-6,-2]],
+  scratchWallE: [[-2,-2],[-2,-3]], scratchWallW: [[-4,0],[-4,-1]],
+  tired: [[-3,-2]], sleeping: [[-2,0],[-2,-1]],
+  N: [[-1,-2],[-1,-3]], NE: [[0,-2],[0,-3]], E: [[-3,0],[-3,-1]], SE: [[-5,-1],[-5,-2]],
+  S: [[-6,-3],[-7,-2]], SW: [[-5,-3],[-6,-1]], W: [[-4,-2],[-4,-3]], NW: [[-1,0],[-1,-1]],
+};
+
+class PanelNeko {
+  constructor(arena, stateEl, url, filter) {
+    this.arena = arena; this.stateEl = stateEl;
+    this.el = document.createElement("div");
+    this.el.className = "neko";
+    this.el.style.backgroundImage = `url(${url})`;
+    if (filter) this.el.style.filter = filter;
+    arena.appendChild(this.el);
+    this.x = 40 + Math.random() * 100; this.y = 60;
+    this.tx = this.x; this.ty = this.y;
+    this.frame = 0; this.idleTime = 0; this.idleAnim = null; this.idleFrame = 0;
+    this.speed = 10; this.mouseIn = false;
+    this.nextWander = 0;
+    arena.addEventListener("mousemove", e => {
+      const r = arena.getBoundingClientRect();
+      this.tx = e.clientX - r.left; this.ty = e.clientY - r.top;
+      this.mouseIn = true;
+    });
+    arena.addEventListener("mouseleave", () => { this.mouseIn = false; });
+    this.render();
+  }
+  setSprite(name, f) {
+    const s = SPRITES[name][f % SPRITES[name].length];
+    this.el.style.backgroundPosition = `${s[0]*32}px ${s[1]*32}px`;
+    this.stateEl.textContent = name;
+  }
+  resetIdle() { this.idleAnim = null; this.idleFrame = 0; }
+  idle() {
+    this.idleTime++;
+    if (this.idleTime > 10 && Math.floor(Math.random()*150) === 0 && this.idleAnim == null) {
+      const opts = ["sleeping","scratchSelf"];
+      const W = this.arena.clientWidth, H = this.arena.clientHeight;
+      if (this.x < 32) opts.push("scratchWallW");
+      if (this.y < 32) opts.push("scratchWallN");
+      if (this.x > W-32) opts.push("scratchWallE");
+      if (this.y > H-32) opts.push("scratchWallS");
+      this.idleAnim = opts[Math.floor(Math.random()*opts.length)];
+    }
+    switch (this.idleAnim) {
+      case "sleeping":
+        if (this.idleFrame < 8) { this.setSprite("tired",0); break; }
+        this.setSprite("sleeping", Math.floor(this.idleFrame/4));
+        if (this.idleFrame > 120) this.resetIdle();
+        break;
+      case "scratchWallN": case "scratchWallS": case "scratchWallE":
+      case "scratchWallW": case "scratchSelf":
+        this.setSprite(this.idleAnim, this.idleFrame);
+        if (this.idleFrame > 9) this.resetIdle();
+        break;
+      default: this.setSprite("idle",0); return;
+    }
+    this.idleFrame++;
+  }
+  tick() {
+    this.frame++;
+    const W = this.arena.clientWidth, H = this.arena.clientHeight;
+    // Auto-wander: pick a new target every ~6s when mouse is outside
+    if (!this.mouseIn && this.frame > this.nextWander && this.idleAnim !== "sleeping") {
+      this.tx = 24 + Math.random() * (W - 48);
+      this.ty = 24 + Math.random() * (H - 48);
+      this.nextWander = this.frame + 40 + Math.random() * 60;
+    }
+    const dx = this.x - this.tx, dy = this.y - this.ty;
+    const dist = Math.sqrt(dx*dx + dy*dy);
+    if (dist < this.speed || dist < 40) { this.idle(); return; }
+    this.idleAnim = null; this.idleFrame = 0;
+    if (this.idleTime > 1) {
+      this.setSprite("alert",0);
+      this.idleTime = Math.min(this.idleTime,7) - 1;
+      return;
+    }
+    let dir = dy/dist > .5 ? "N" : "";
+    dir += dy/dist < -.5 ? "S" : "";
+    dir += dx/dist > .5 ? "W" : "";
+    dir += dx/dist < -.5 ? "E" : "";
+    this.setSprite(dir || "idle", this.frame);
+    this.x -= (dx/dist) * this.speed;
+    this.y -= (dy/dist) * this.speed;
+    this.x = Math.min(Math.max(16, this.x), W-16);
+    this.y = Math.min(Math.max(16, this.y), H-16);
+    this.render();
+  }
+  render() {
+    this.el.style.left = (this.x-16) + "px";
+    this.el.style.top = (this.y-16) + "px";
+  }
+}
+
+const container = document.getElementById("arenas");
+const nekos = [];
+for (const cat of CATS) {
+  const panel = document.createElement("div");
+  panel.className = "panel";
+  panel.innerHTML = `<h3>${cat.name}</h3><div class="meta">${cat.meta}</div>`;
+  const arena = document.createElement("div");
+  arena.className = "arena";
+  const state = document.createElement("div");
+  state.className = "state";
+  arena.appendChild(state);
+  panel.appendChild(arena);
+  container.appendChild(panel);
+  nekos.push(new PanelNeko(arena, state, cat.url, cat.filter));
+}
+setInterval(() => nekos.forEach(n => n.tick()), 100);
+</script>
+</body>
+</html>

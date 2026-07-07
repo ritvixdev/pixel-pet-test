@@ -1,0 +1,31 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 12px 14px 14px;
+  width: 280px;
+  font: 13px/1.4 system-ui, sans-serif;
+  color: #222;
+  background: #faf8f5;
+}
+header { margin-bottom: 10px; }
+h1 { margin: 0; font-size: 16px; }
+.sub { margin: 2px 0 0; color: #666; font-size: 11px; }
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 8px 0;
+}
+.row span { flex: 1; }
+.toggle span { font-weight: 600; }
+select, input[type="range"] { flex: 1; max-width: 140px; }
+output { min-width: 32px; text-align: right; font-variant-numeric: tabular-nums; }
+fieldset {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  margin: 10px 0;
+  padding: 8px 10px 10px;
+}
+legend { font-size: 11px; color: #666; padding: 0 4px; }
+.hint { margin: 10px 0 0; font-size: 10px; color: #888; }

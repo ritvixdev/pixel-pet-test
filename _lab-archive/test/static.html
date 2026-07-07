@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PixelCat static fixture</title>
+<style>
+  body { font-family: monospace; margin: 40px; line-height: 2; }
+  .line { width: 600px; }
+</style>
+</head>
+<body>
+<h1>Static layout for determinism tests</h1>
+<p class="line">Line one of fixed text for platform detection.</p>
+<p class="line">Line two stays in the same place every run.</p>
+<p class="line">Line three gives the cat somewhere to wander.</p>
+<button id="btn">A button platform</button>
+<script src="../pixel-cat.js"></script>
+<script>
+  window.bootCat = function (opts) {
+    if (window.__cat) window.__cat.destroy();
+    window.__cat = new PixelCat(opts || { seed: 42, debug: true, wander: true, followMouse: false });
+    window.__cat.start();
+    return window.__cat;
+  };
+</script>
+</body>
+</html>

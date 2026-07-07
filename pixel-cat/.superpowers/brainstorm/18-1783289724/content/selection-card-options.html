@@ -1,0 +1,79 @@
+<h2>Selection explanation card</h2>
+<p class="subtitle">Pick the interaction that feels best when you select text and ask Maia to explain it.</p>
+
+<div class="cards">
+  <div class="card" data-choice="anchored-mini-card" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div style="height:220px;background:#f8fafc;border-radius:10px;border:1px solid #e5e7eb;padding:18px;position:relative;overflow:hidden;font:14px/1.5 system-ui;color:#334155;">
+        <div style="height:12px;width:72%;background:#dbeafe;border-radius:8px;margin-bottom:9px;"></div>
+        <p style="margin:0 0 8px;">Retail margins improved because recurring revenue expanded faster than operating costs.</p>
+        <p style="margin:0 0 8px;"><span style="background:#fde68a;border-radius:4px;padding:2px 3px;">Gross margin rose 180 bps as subscription mix increased.</span></p>
+        <div style="position:absolute;left:132px;top:102px;width:250px;background:#fff;border:1px solid #d1d5db;border-radius:14px;box-shadow:0 14px 40px rgba(15,23,42,.18);padding:12px;">
+          <div style="font-weight:700;color:#111827;margin-bottom:6px;">Explain this?</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span style="background:#0a84ff;color:#fff;border-radius:999px;padding:5px 9px;font-size:12px;">Explain</span>
+            <span style="background:#eef2ff;color:#3730a3;border-radius:999px;padding:5px 9px;font-size:12px;">Simplify</span>
+            <span style="background:#f1f5f9;color:#334155;border-radius:999px;padding:5px 9px;font-size:12px;">Ask Maia</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A. Anchored Mini Card</h3>
+      <p>Appears exactly at the selection end. Best for quick actions without covering much page content.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="rich-answer-card" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div style="height:220px;background:#f8fafc;border-radius:10px;border:1px solid #e5e7eb;padding:18px;position:relative;overflow:hidden;font:14px/1.5 system-ui;color:#334155;">
+        <p style="margin:0 0 8px;">The selected sentence describes why revenue quality improved.</p>
+        <p style="margin:0 0 8px;"><span style="background:#fde68a;border-radius:4px;padding:2px 3px;">Gross margin rose 180 bps as subscription mix increased.</span></p>
+        <div style="position:absolute;right:16px;top:54px;width:305px;background:#fff;border:1px solid #d1d5db;border-radius:16px;box-shadow:0 16px 44px rgba(15,23,42,.2);overflow:hidden;">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:#f9fafb;border-bottom:1px solid #e5e7eb;">
+            <strong style="color:#111827;">Maia explanation</strong>
+            <span style="color:#64748b;">x</span>
+          </div>
+          <div style="padding:12px;color:#1f2937;">
+            <p style="margin:0 0 8px;">It means customers are shifting toward higher-margin subscriptions.</p>
+            <p style="margin:0 0 10px;color:#64748b;font-size:12px;">Source: selected text + nearby page context</p>
+            <div style="display:flex;gap:6px;">
+              <span style="background:#f1f5f9;border-radius:999px;padding:5px 8px;font-size:12px;">Examples</span>
+              <span style="background:#f1f5f9;border-radius:999px;padding:5px 8px;font-size:12px;">Risks</span>
+              <span style="background:#f1f5f9;border-radius:999px;padding:5px 8px;font-size:12px;">Ask more</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B. Rich Answer Card</h3>
+      <p>After you say “explain this,” Maia renders a larger answer card near the selection with close and follow-up chips.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="cat-linked-card" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div style="height:220px;background:#f8fafc;border-radius:10px;border:1px solid #e5e7eb;padding:18px;position:relative;overflow:hidden;font:14px/1.5 system-ui;color:#334155;">
+        <p style="margin:0 0 8px;">The selected text can be sent into the live call with coordinates.</p>
+        <p style="margin:0 0 8px;"><span style="background:#fde68a;border-radius:4px;padding:2px 3px;">Gross margin rose 180 bps as subscription mix increased.</span></p>
+        <div style="position:absolute;left:112px;top:92px;width:230px;background:#fff;border:1px solid #d1d5db;border-radius:14px;box-shadow:0 14px 40px rgba(15,23,42,.18);padding:10px;color:#111827;">
+          <strong>Selection sent</strong>
+          <p style="margin:5px 0 8px;color:#475569;font-size:12px;">Maia is reading this part.</p>
+          <div style="height:7px;background:#d1fae5;border-radius:999px;overflow:hidden;"><div style="height:7px;width:62%;background:#22c55e;"></div></div>
+        </div>
+        <div style="position:absolute;left:190px;bottom:18px;font-size:32px;">🐱</div>
+        <div style="position:absolute;left:224px;bottom:60px;background:#e9e9eb;border-radius:16px;padding:6px 10px;color:#111827;font-size:12px;">I’m explaining it</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C. Cat-linked Card</h3>
+      <p>The card stays tied to the selection, while the cat also shows a small live bubble so voice and page feel connected.</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>My recommendation</h3>
+  <p>Use B as the main experience: a small action card appears at the selection end, then it expands into a rich answer card after Maia responds. Keep C’s cat bubble as a lightweight status indicator during the call.</p>
+</div>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PixelCat Demo — Maia the platformer cat</title>
+<style>
+  body { font-family: Georgia, serif; max-width: 720px; margin: 0 auto; padding: 40px 24px 400px; line-height: 1.7; color: #2b2b3a; background: #faf8f4; }
+  h1 { font-family: system-ui, sans-serif; }
+  h2 { font-family: system-ui, sans-serif; margin-top: 48px; }
+  .tips { background: #fff3d6; border: 1px solid #eddfae; border-radius: 10px; padding: 14px 18px; font-family: system-ui, sans-serif; font-size: .92rem; }
+  .tips li { margin: 4px 0; }
+  input, textarea { font: inherit; padding: 8px 10px; border: 1px solid #ccc; border-radius: 8px; width: 100%; box-sizing: border-box; }
+  textarea { height: 90px; }
+  .box { background: #e8e4f0; border-radius: 10px; height: 120px; display: grid; place-items: center; color: #777; font-family: system-ui, sans-serif; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { border: 1px solid #ddd; padding: 8px 12px; }
+  .spacer { height: 240px; }
+</style>
+</head>
+<body>
+
+<h1>Maia, the cat who lives in your pages 🐾</h1>
+
+<div class="tips">
+  Try these:
+  <ul>
+    <li><b>Watch her</b> — she wanders on her own, runs along text lines, jumps between them, sleeps, scratches.</li>
+    <li><b>Move your mouse</b> — she chases the cursor, jumping up onto lines of text to reach it.</li>
+    <li><b>Type</b> in the input or textarea below — she runs over to watch you type.</li>
+    <li><b>Drag her</b> anywhere and drop — she wiggles, then falls and lands on the nearest line.</li>
+    <li><b>Click her</b> — hearts!</li>
+    <li><b>Scroll</b> — she stays with the page, and if she goes off-screen she leaps back into view.</li>
+  </ul>
+</div>
+
+<h2>Chapter one: text is terrain</h2>
+<p>Every line you are reading right now is, from the cat's point of view, a rooftop. When this page loads, the engine walks the document, measures each rendered line of text, and turns it into a platform. Long paragraphs like this one become wide boulevards where a small pixel cat can build up to a proper run before leaping off the final word.</p>
+<p>Short lines are stepping stones.</p>
+<p>And a paragraph that goes on and on, sentence after sentence, is practically a highway — plenty of room to trot, stop, sit, scratch behind an ear, and continue on. The cat prefers wide platforms when it wanders, which is why you will usually find her lounging across a nice long sentence rather than balancing on a lonely word.</p>
+
+<h2>Chapter two: gravity applies to cats</h2>
+<p>Drop her from anywhere — drag with your mouse and let go. She falls, lands on the first line of text below, and composes herself with the dignity that only cats possess. If the fall is long enough she picks up speed; the little sprite leans into the dive.</p>
+<p>Jumping works the other way: if she wants something above her (your cursor, say), she looks for a line within jumping range, hops onto it, and repeats — stair-stepping her way up a paragraph line by line. If something is simply too high, she stares at it, alert, and then decides it wasn't worth having anyway. Classic cat.</p>
+
+<blockquote><p>"A cat can jump about five times its own height. A pixel cat can jump exactly one hundred pixels. Both are proud of this." — nobody, 1988</p></blockquote>
+
+<h2>Chapter three: she knows what you're doing</h2>
+<p>Type something here and watch her come running:</p>
+<p><input type="text" placeholder="Type here — Maia will come watch the caret…"></p>
+<p>Or write a longer note:</p>
+<p><textarea placeholder="She'll perch on top of this box while you type…"></textarea></p>
+<p>The engine listens for typing in inputs, textareas, and editable regions, estimates where the caret is, and sends the cat to supervise. Cats have always supervised keyboards; this is just the digital continuation of an ancient tradition.</p>
+
+<h2>Chapter four: obstacles and furniture</h2>
+<p>Boxes, images, tables, buttons — anything with a top edge is furniture to sit on:</p>
+<div class="box">a cozy box (she can sit on its roof)</div>
+<p>Tables make excellent multi-level playgrounds:</p>
+<table>
+  <tr><th>Surface</th><th>Cat rating</th></tr>
+  <tr><td>Long paragraph</td><td>★★★★★ excellent runway</td></tr>
+  <tr><td>Heading</td><td>★★★★ chunky, reliable</td></tr>
+  <tr><td>Button</td><td>★★★ springy</td></tr>
+  <tr><td>Your cursor</td><td>★★★★★ must be caught</td></tr>
+</table>
+<p><button>A button to sit on</button> <button>Another one</button></p>
+
+<h2>Chapter five: scrolling</h2>
+<p>Scroll down. Notice that she moves <em>with the page</em> — she is standing on this text, after all, and the text is scrolling. But she refuses to be left behind: scroll her out of view and she will drop in from the edge of the screen and find her footing on whatever you are reading now. She is stuck to the page, but she belongs to you.</p>
+<div class="spacer"></div>
+<p>Still here? So is she. Somewhere. Possibly asleep on this very line. If she is sleeping, move your mouse near her — she startles awake (alert!) and then gives chase.</p>
+<div class="spacer"></div>
+<p>The floor of the screen is always a safe place to land. If a page has no text at all, she simply patrols the bottom edge of the window like a tiny cyan-less Nova. But a page like this one, full of ledges and lines? This is cat paradise.</p>
+<div class="spacer"></div>
+<p>Fin. (Scroll back up — she'll come along.)</p>
+
+<script src="pixel-cat.js"></script>
+<script>
+  // All defaults: Maia skin, platforms, mouse chase, typing watch, drag, petting.
+  var cat = new PixelCat({ scale: 1.4 });
+  cat.start();
+  // Console helpers so you can play:
+  //   cat.setSkin(PixelCat.SKINS.classic)  — switch skins live
+  //   cat.pet()                            — hearts
+  //   cat.moveTo(pageX, pageY)             — teleport
+  window.cat = cat;
+</script>
+</body>
+</html>

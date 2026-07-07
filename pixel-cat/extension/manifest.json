@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Pixel Cat Pet — Garfield (Talking)",
+  "version": "0.2.8",
+  "description": "A friendly pixel cat that lives on every page — double-click to talk with Garfield via voice AI.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://api.retellai.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "pixel-cat.js",
+        "retell-web-client.js",
+        "context.js",
+        "bubbles.js",
+        "selection-card.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["oneko-maia.gif"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

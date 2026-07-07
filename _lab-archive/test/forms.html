@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PixelCat forms fixture</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 40px; line-height: 1.6; }
+  .row { margin: 24px 0; }
+  input, textarea { display: block; margin-top: 8px; padding: 8px 10px; border: 1px solid #ccc; }
+  #mono { font-family: "Courier New", monospace; font-size: 16px; width: 400px; }
+  #prop { font-family: Georgia, serif; font-size: 18px; width: 400px; }
+  #pwd { width: 300px; }
+  textarea { width: 400px; height: 80px; font-family: Georgia, serif; }
+  #editable { border: 1px solid #ccc; padding: 8px; min-height: 40px; width: 400px; }
+  p.platform { max-width: 500px; }
+</style>
+</head>
+<body>
+<h1>Forms fixture</h1>
+<p class="platform">Text platform above the form fields for the cat to sit on.</p>
+<div class="row">
+  <label for="mono">Monospace input</label>
+  <input id="mono" type="text" value="">
+</div>
+<div class="row">
+  <label for="prop">Proportional input</label>
+  <input id="prop" type="text" value="">
+</div>
+<div class="row">
+  <label for="pwd">Password</label>
+  <input id="pwd" type="password" autocomplete="current-password">
+</div>
+<div class="row">
+  <label for="area">Textarea</label>
+  <textarea id="area"></textarea>
+</div>
+<div class="row">
+  <label>Contenteditable</label>
+  <div id="editable" contenteditable="true"></div>
+</div>
+<script src="../pixel-cat.js"></script>
+<script>
+  window.bootCat = function (opts) {
+    if (window.__cat) window.__cat.destroy();
+    window.__cat = new PixelCat(Object.assign({
+      seed: 55, debug: true, followMouse: false, wander: false
+    }, opts || {}));
+    window.__cat.start();
+    return window.__cat;
+  };
+  window.measureCaret = function (id) {
+    var el = document.getElementById(id);
+    var pt = window.__cat._caretPagePoint(el);
+    return pt;
+  };
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PixelCat manifest skin fixture</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 40px; }
+</style>
+</head>
+<body>
+<p>Sprite manifest maps walk to run row.</p>
+<script src="../pixel-cat.js"></script>
+<script>
+  window.bootCat = function () {
+    if (window.__cat) window.__cat.destroy();
+    var manifest = {
+      frameW: 32,
+      frameH: 32,
+      cols: 8,
+      animations: {
+        idle: { row: 0, frames: 1 },
+        run: { row: 2, frames: 4 }
+      }
+    };
+    window.__cat = new PixelCat({
+      seed: 8,
+      debug: true,
+      crossTab: false,
+      followMouse: false,
+      wander: false,
+      spriteManifest: manifest
+    });
+    window.__cat.start();
+    return window.__cat;
+  };
+</script>
+</body>
+</html>

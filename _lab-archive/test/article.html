@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PixelCat article fixture</title>
+<style>
+  body { font-family: Georgia, serif; max-width: 720px; margin: 0 auto; padding: 40px 24px 400px; line-height: 1.7; color: #2b2b3a; background: #faf8f4; }
+  h1 { font-family: system-ui, sans-serif; }
+  h2 { font-family: system-ui, sans-serif; margin-top: 48px; }
+  input, textarea { font: inherit; padding: 8px 10px; border: 1px solid #ccc; border-radius: 8px; width: 100%; box-sizing: border-box; }
+  textarea { height: 90px; }
+  .box { background: #e8e4f0; border-radius: 10px; height: 120px; display: grid; place-items: center; color: #777; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { border: 1px solid #ddd; padding: 8px 12px; }
+  .spacer { height: 240px; }
+</style>
+</head>
+<body>
+<h1>Article fixture</h1>
+<h2>Stair-stepping test</h2>
+<p>Short line.</p>
+<p>Medium line for the cat to walk along before jumping up.</p>
+<p>This paragraph is one long line of text that should become a wide platform where the cat can build speed and jump to the next line above when pursuing a goal.</p>
+<p><input type="text" placeholder="Type here"></p>
+<div class="box">box platform</div>
+<table><tr><th>A</th><th>B</th></tr><tr><td>1</td><td>2</td></tr></table>
+<div class="spacer"></div>
+<p>Bottom paragraph for scroll tests.</p>
+<script src="../pixel-cat.js"></script>
+<script>
+  window.bootCat = function (opts) {
+    if (window.__cat) window.__cat.destroy();
+    window.__cat = new PixelCat(opts || { seed: 7, debug: true });
+    window.__cat.start();
+    return window.__cat;
+  };
+</script>
+</body>
+</html>

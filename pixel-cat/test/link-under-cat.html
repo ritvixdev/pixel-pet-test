@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PixelCat test — link under cat</title>
+<style>
+  body { font-family: system-ui, sans-serif; padding: 80px 24px 400px; line-height: 2; }
+  a { font-size: 18px; color: #06c; }
+  #status { margin-top: 24px; padding: 12px; background: #efe; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Click pass-through test</h1>
+<p>Cat is placed over this link. Click the link text — it should navigate. Click the cat body — drag/pet.</p>
+<p><a id="link" href="#clicked">Click me — I should work even with the cat nearby</a></p>
+<div id="status">Status: not clicked yet</div>
+<p>Console: <code>cat.moveTo(link.offsetLeft + 20, link.offsetTop + link.offsetHeight)</code></p>
+<script src="../pixel-cat.js"></script>
+<script>
+  var cat = new PixelCat({ scale: 1.4 });
+  cat.start();
+  window.cat = cat;
+  var link = document.getElementById("link");
+  setTimeout(function () {
+    var r = link.getBoundingClientRect();
+    cat.moveTo(r.left + window.scrollX + 30, r.top + window.scrollY + r.height);
+  }, 1500);
+  window.addEventListener("hashchange", function () {
+    document.getElementById("status").textContent = "Status: link clicked successfully!";
+  });
+</script>
+</body>
+</html>

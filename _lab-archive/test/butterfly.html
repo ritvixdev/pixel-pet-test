@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PixelCat butterfly fixture</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 40px; min-height: 100vh; }
+  p { line-height: 2; }
+</style>
+</head>
+<body>
+<p>Seasonal butterfly hunt test.</p>
+<script src="../pixel-cat.js"></script>
+<script>
+  window.bootCat = function (opts) {
+    if (window.__cat) window.__cat.destroy();
+    window.__cat = new PixelCat(Object.assign({
+      seed: 17,
+      debug: true,
+      seasonalEffects: true,
+      crossTab: false,
+      followMouse: false,
+      wander: false
+    }, opts || {}));
+    window.__cat.start();
+    return window.__cat;
+  };
+  window.forceButterfly = function () {
+    if (window.__cat && window.__cat._butterflyPlugin) {
+      window.__cat._butterflyPlugin.spawn(window.__cat);
+    }
+  };
+</script>
+</body>
+</html>

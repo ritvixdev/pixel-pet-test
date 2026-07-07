@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PixelCat shopping fixture</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; padding-top: 56px; padding-bottom: 80px; }
+  header { position: sticky; top: 0; z-index: 50; background: #222; color: #fff; padding: 16px 24px; }
+  footer { position: fixed; bottom: 0; left: 0; right: 0; background: #333; color: #fff; padding: 12px 24px; z-index: 50; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 24px; max-width: 900px; margin: 0 auto; }
+  .product-card { background: #f5f5f5; border-radius: 10px; overflow: hidden; }
+  .product-card img { width: 100%; height: 120px; object-fit: cover; background: #ddd; display: block; }
+  .product-card p { padding: 8px 12px; margin: 0; }
+  .carousel { overflow: hidden; margin: 24px; }
+  .carousel-track { display: flex; gap: 16px; animation: slide 10s linear infinite; }
+  .carousel-card { min-width: 160px; height: 100px; background: #c9e4ff; border-radius: 8px; display: grid; place-items: center; }
+  @keyframes slide { 0% { transform: translateX(0); } 100% { transform: translateX(-200px); } }
+  #cookie { position: fixed; bottom: 60px; left: 0; right: 0; background: #fff3cd; padding: 12px 24px; text-align: center; border-top: 1px solid #e0c060; z-index: 40; }
+</style>
+</head>
+<body>
+<header><nav>Shop — sticky header balcony</nav></header>
+<div class="carousel"><div class="carousel-track"><div class="carousel-card">Deal 1</div><div class="carousel-card">Deal 2</div><div class="carousel-card">Deal 3</div></div></div>
+<div class="grid" id="grid"></div>
+<div id="cookie">We use cookies for consent theater — the cat may paw here but never clicks.</div>
+<footer>Sticky footer ground level</footer>
+<script>
+  var grid = document.getElementById("grid");
+  for (var i = 0; i < 9; i++) {
+    var card = document.createElement("article");
+    card.className = "product-card";
+    card.innerHTML = '<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Product ' + i + '"><p>Product card ' + i + '</p>';
+    grid.appendChild(card);
+  }
+</script>
+<script src="../pixel-cat.js"></script>
+<script>
+  window.bootCat = function (opts) {
+    if (window.__cat) window.__cat.destroy();
+    window.__cat = new PixelCat(Object.assign({ seed: 44, debug: true, followMouse: false, wander: true }, opts || {}));
+    window.__cat.start();
+    return window.__cat;
+  };
+</script>
+</body>
+</html>

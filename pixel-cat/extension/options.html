@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PixelCat Garfield — Options</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 520px;
+      margin: 24px auto;
+      padding: 0 16px;
+      line-height: 1.5;
+      color: #1e1e2e;
+    }
+    h1 { font-size: 1.25rem; margin-bottom: 0.25rem; }
+    label { display: block; font-weight: 600; margin-top: 16px; }
+    input[type="text"], input[type="password"], textarea {
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 4px;
+      padding: 8px;
+      font: inherit;
+    }
+    .hint { font-size: 0.85rem; color: #555; margin-top: 4px; }
+    .privacy {
+      margin-top: 20px;
+      padding: 12px;
+      background: #fff0f3;
+      border: 1px solid #f38ba8;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    button {
+      margin-top: 16px;
+      margin-right: 8px;
+      padding: 8px 16px;
+      font: inherit;
+      cursor: pointer;
+    }
+    #status { margin-top: 12px; font-size: 0.9rem; min-height: 1.2em; }
+    #status.ok { color: #166534; }
+    #status.err { color: #b91c1c; }
+  </style>
+</head>
+<body>
+  <h1>Talking PixelCat — Garfield</h1>
+  <p class="hint">Double-click the cat on any page to start a voice chat. Double-click again to hang up.</p>
+
+  <label for="apiKey">Retell API key</label>
+  <input type="password" id="apiKey" autocomplete="off" placeholder="key_..." />
+  <p class="hint">Stored locally in <code>chrome.storage.local</code>. Never committed to source.</p>
+
+  <label for="agentId">Agent ID</label>
+  <input type="text" id="agentId" placeholder="agent_..." />
+  <p class="hint">The generated Garfield agent is prefilled. Override this only if you created another Retell agent. You do <strong>not</strong> need the LLM ID here.</p>
+
+  <label for="disabledSites">Disabled sites (one hostname per line)</label>
+  <textarea id="disabledSites" rows="4" placeholder="bank.example.com"></textarea>
+  <p class="hint">The cat still appears but voice is off on these hosts. Consider adding banking sites.</p>
+
+  <div class="privacy">
+    <strong>Privacy notice</strong>
+    <p>When you talk to Garfield, your microphone audio and visible page text are sent to <a href="https://retellai.com" target="_blank" rel="noopener">Retell AI</a> for processing. The API key is stored only on this device.</p>
+    <p>Each website may ask for microphone permission the first time you start a conversation there.</p>
+  </div>
+
+  <button type="button" id="save">Save</button>
+  <button type="button" id="test">Test create-web-call</button>
+  <div id="status"></div>
+
+  <script src="options.js"></script>
+</body>
+</html>

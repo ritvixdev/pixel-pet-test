@@ -1,0 +1,14 @@
+{
+  "name": "pixel-pet-v4-retell",
+  "private": true,
+  "scripts": {
+    "build": "esbuild retell-bundle-entry.js --bundle --format=iife --global-name=RetellBundle --outfile=pixel-cat/extension/retell-web-client.js",
+    "setup": "node setup/create-persona.js"
+  },
+  "devDependencies": {
+    "dotenv": "^16.4.7",
+    "esbuild": "^0.25.0",
+    "retell-client-js-sdk": "^2.0.7",
+    "retell-sdk": "^4.18.0"
+  }
+}

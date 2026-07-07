@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pixel Cat</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Pixel Cat</h1>
+    <p class="sub">Maia lives on your pages</p>
+  </header>
+  <label class="row toggle">
+    <span>Enabled on this site</span>
+    <input type="checkbox" id="siteEnabled" checked>
+  </label>
+  <label class="row toggle">
+    <span>Master on/off</span>
+    <input type="checkbox" id="masterEnabled" checked>
+  </label>
+  <label class="row">
+    <span>Skin</span>
+    <select id="skin">
+      <option value="maia">Maia</option>
+      <option value="classic">Classic</option>
+      <option value="tora">Tora</option>
+      <option value="vaporwave">Vaporwave</option>
+      <option value="dog">Dog</option>
+    </select>
+  </label>
+  <label class="row">
+    <span>Size</span>
+    <input type="range" id="scale" min="0.8" max="2" step="0.05" value="1.4">
+    <output id="scaleVal">1.4</output>
+  </label>
+  <label class="row">
+    <span>Walk speed</span>
+    <input type="range" id="speed" min="6" max="24" step="1" value="12">
+    <output id="speedVal">12</output>
+  </label>
+  <p class="hint">Shortcut: Alt+Shift+C toggles cat on this site.</p>
+  <script src="options-schema.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PixelCat infinite scroll fixture</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 40px; line-height: 1.8; }
+  .chunk { margin-bottom: 80px; padding: 16px; background: #f5f5f5; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Infinite scroll rescan budget test</h1>
+<div id="content">
+  <div class="chunk"><p>Initial chunk one with enough text to form platforms.</p></div>
+  <div class="chunk"><p>Initial chunk two for baseline scanning.</p></div>
+</div>
+<script src="../pixel-cat.js"></script>
+<script>
+  var n = 2;
+  window.addEventListener("scroll", function () {
+    if (window.scrollY + window.innerHeight > document.body.scrollHeight - 200) {
+      n++;
+      var d = document.createElement("div");
+      d.className = "chunk";
+      d.innerHTML = "<p>Appended chunk " + n + " — more text lines for platform detection.</p>";
+      document.getElementById("content").appendChild(d);
+    }
+  });
+  window.bootCat = function (opts) {
+    if (window.__cat) window.__cat.destroy();
+    window.__cat = new PixelCat(Object.assign({ seed: 11, debug: true, followMouse: false }, opts || {}));
+    window.__cat.start();
+    return window.__cat;
+  };
+</script>
+</body>
+</html>
